@@ -72,7 +72,13 @@ def request_document() -> str:
     root = tk.Tk()
     root.withdraw()  # Hide the main window
 
-    file_path: str = filedialog.askopenfilename(title="Select a document file", filetypes=[("Document files", "*.pdf *.docx *.txt")])
+    file_path: str = filedialog.askopenfilename(title="Select a document file", filetypes=[
+    (
+        "Supported Documents",
+        " ".join(f"*{ext}" for ext in constants.SUPPORTED_FILE_TYPES),
+    ),
+    ("All Files", "*.*"),
+])
 
 
     root.destroy()  # Close the Tkinter window

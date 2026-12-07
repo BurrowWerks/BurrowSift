@@ -1,4 +1,4 @@
-from typing import Any, Type
+from typing import Any
 from pathlib import Path
 import tkinter as tk
 from tkinter import filedialog

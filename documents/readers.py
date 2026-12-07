@@ -1,12 +1,14 @@
-from turtle import mode
-
-import exceptions
+import exceptions 
 import os
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable, cast
 from pypdf import PdfReader
 from docx import Document
-from striprtf import rtf_to_text
+from striprtf.striprtf import (rtf_to_text as _rtf_to_text, #pyright: ignore[reportUnknownVariableType]
+)
+from odfdo import Document as OdfDocument
+
+rtf_to_text = cast(Callable[[str], str], _rtf_to_text)
 
 
 def read_content(file_data_path: str) -> str:
@@ -30,7 +32,7 @@ def read_content(file_data_path: str) -> str:
     if file_extension == '.rtf':
         return read_rtf_content(file_data_path)
     if file_extension == '.odt':
-        return read_open_document_txt()
+        return read_open_document_txt(file_data_path)
 
     raise exceptions.InvalidFileTypeError()
 
@@ -79,9 +81,9 @@ def read_rtf_content(file_data_path:str) -> str:
     if not Path(file_data_path).is_file():
         raise exceptions.InvalidFileError()
     if not os.access(path=file_data_path, mode=os.R_OK):
-        raise exceptions.FileNoteReadableError()
+        raise exceptions.FileNotReadableError()
     with open (file=file_data_path, mode='r', encoding='utf-8') as text_file:
-        rtf_content = text_file.read()
+        rtf_content: str = rtf_to_text(text_file.read())
     return rtf_content
 
 def read_open_document_txt(file_data_path:str) -> str:
@@ -89,7 +91,7 @@ def read_open_document_txt(file_data_path:str) -> str:
         raise exceptions.InvalidFileError()
     if not os.access(path=file_data_path, mode=os.R_OK):
         raise exceptions.FileNotReadableError()
-    doc = Document(file_data_path)
-    full_text = doc.get_formatted_text()
+    doc = OdfDocument(file_data_path)
+    full_text: str= doc.get_formatted_text()
     return full_text
 

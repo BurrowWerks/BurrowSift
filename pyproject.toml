@@ -4,11 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "burrowsift"
-version = "0.2.0"
+version = "0.3.0"
 description = "A Python document-processing application for metadata extraction, local AI summarisation and classification, deterministic sorting, and indexing."
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
+license-files = ["LICENSE.txt"]
 
 authors = [
     { name = "Richard Martin" }
@@ -20,6 +21,8 @@ dependencies = [
     "python-docx",
     "transformers",
     "requests",
+    "striprtf",
+    "odfdo",
 ]
 
 [project.optional-dependencies]
